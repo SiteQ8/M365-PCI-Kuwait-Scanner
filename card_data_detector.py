@@ -90,9 +90,9 @@ class CardDataDetector:
     def _initialize_kuwait_patterns(self):
         """Initialize Kuwait-specific card and banking patterns."""
         self.kuwait_patterns = {
-            'knet': {
+            'card_switch': {
                 'pattern': r'\b(627780|440621)[0-9]{10}\b',
-                'issuer': 'K-Net',
+                'issuer': 'Demo Card Switch',
                 'country': 'Kuwait',
                 'priority': 'CRITICAL'
             },

@@ -154,11 +154,15 @@ python scanner.py --scan-type card-discovery --sensitivity-high
 
 ## Sample Reports and Outputs
 
+### Demo data
+
+Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.
+
 ### Executive Dashboard
 ```
 ╔══════════════════════════════════════════════════════════════╗
 ║                   PCI COMPLIANCE SCORECARD                  ║
-║                     Al-Kuwait Bank                          ║
+║                     Demo Bank A                             ║
 ╠══════════════════════════════════════════════════════════════╣
 ║ Overall Compliance Score: 87% (Target: 95%)                 ║
 ║ Critical Issues: 3                                          ║
@@ -239,9 +243,9 @@ PCI DSS Requirements Status:
 ```yaml
 # config/kuwait_card_patterns.yml
 kuwait_cards:
-  knet_cards:
+  card_switch_cards:
     pattern: "^(627780|440621)\\d{10}$"
-    issuer: "K-Net"
+    issuer: "Demo Card Switch"
     validation: luhn_algorithm
   
   cbk_regulated:
@@ -338,7 +342,7 @@ compliance_tools:
 ### Regulatory Bodies
 - **Central Bank of Kuwait (CBK)** - Primary banking regulator
 - **Capital Markets Authority (CMA)** - Investment services oversight
-- **Kuwait Payment System Company (KNET)** - National payment system
+- **The national card switch** - National payment system
 - **Ministry of Commerce and Industry** - Consumer protection enforcement
 
 ---

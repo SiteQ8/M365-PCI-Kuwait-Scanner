@@ -63,7 +63,7 @@ Thank you for your interest in contributing to this repository! This guide will 
 
 ```kql
 // Banking Trojan Process Injection Detection
-// Author: Ali AlEnezi - Cybersecurity Specialist, NBK
+// Author: Ali AlEnezi - Cybersecurity Specialist
 // MITRE ATT&CK: T1055 (Process Injection), T1082 (System Information Discovery)
 // Last Updated: September 2025
 // Use Case: Detect banking trojans injecting into legitimate banking processes
