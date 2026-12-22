@@ -29,6 +29,13 @@ class Cards(unittest.TestCase):
     def test_mastercard_that_begins_with_2(self):
         self.assertEqual(scan('card 2223003122003222 end')[0]['card_type'], 'mastercard')
 
+    def test_the_ends_of_a_range(self):
+        for number, found in {
+            '6440000000000005': ['discover'], '6499999999999996': ['discover'], '6430000000000007': [],
+            '3528000000000007': ['jcb'], '3589999999999994': ['jcb'], '3590000000000000': [],
+        }.items():
+            self.assertEqual([f['card_type'] for f in scan(f'card {number} end')], found, number)
+
     def test_groups(self):
         for text in ('4242 4242 4242 4242', '4242-4242-4242-4242', '3787 344936 71000'):
             self.assertEqual(kinds(text), ['credit_card_number'], text)

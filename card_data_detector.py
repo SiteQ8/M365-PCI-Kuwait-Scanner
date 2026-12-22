@@ -32,9 +32,9 @@ class CardDataDetector:
             'visa': {'starts': r'4', 'length': [16, 19, 13], 'issuer': 'Visa'},
             'mastercard': {'starts': r'5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720', 'length': [16], 'issuer': 'MasterCard'},
             'amex': {'starts': r'3[47]', 'length': [15], 'issuer': 'American Express'},
-            'discover': {'starts': r'6011|65', 'length': [16], 'issuer': 'Discover'},
+            'discover': {'starts': r'6011|64[4-9]|65', 'length': [16], 'issuer': 'Discover'},
             'diners': {'starts': r'3[0689]', 'length': [14], 'issuer': 'Diners Club'},
-            'jcb': {'starts': r'35', 'length': [16], 'issuer': 'JCB'}
+            'jcb': {'starts': r'352[89]|35[3-8]', 'length': [16], 'issuer': 'JCB'}
         }
 
         # Three or four digits on their own. They count only near a card number.
@@ -335,7 +335,7 @@ class CardDataDetector:
         return findings
 
     def _is_test_card(self, card_number: str) -> bool:
-        """Six numbers that the brands publish for testing. They belong to nobody."""
+        """Six well-known test numbers. They belong to nobody."""
         return card_number in (
             '4111111111111111',  # Visa test
             '4000000000000002',  # Visa test

@@ -48,7 +48,7 @@ The three files are in `examples/files`, and every number in them is a test numb
 | Kuwaiti IBAN | `KW` and twenty-eight characters, with or without spaces | high | |
 | Local cards | Sixteen digits that begin with a prefix on your list | critical | |
 
-Six numbers that the brands publish for testing are passed over.
+Six well-known test numbers, such as 4111 1111 1111 1111, are passed over.
 
 The stripe and the code on the back may not be kept after the payment is authorised, not even encrypted, so those two come before everything else. The one exception is a company that issues cards and needs them for that.
 
@@ -79,7 +79,7 @@ result = asyncio.run(CardDataDetector({}).scan_all_locations(YourConnector(), pl
 
 [examples/folder.py](examples/folder.py) is the shortest class that works.
 
-These permissions let an application read other people's files and mail. Give it chosen sites and mailboxes instead of all of them, sign in with a certificate rather than a client secret, and take the permission back when the scan is over.
+These are application permissions, and they let a program read other people's files and mail. Give it chosen sites with `Sites.Selected`, and chosen mailboxes with [role based access control for applications](https://learn.microsoft.com/exchange/permissions-exo/application-rbac) in Exchange Online, instead of all of them. Sign in with a certificate rather than a client secret, and take the permission back when the scan is over.
 
 ## What comes back
 
@@ -107,7 +107,7 @@ Run `python -m unittest` after a change. To look for card numbers in the logs of
 
 M365-PCI-Kuwait-Scanner is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When PCI DSS is updated or a new range of card numbers begins, the detector is changed here, and what the book says about the standard and about data loss prevention is then checked against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The detector’s rules come from PCI DSS and from the ranges of card numbers in use. When they change, so do the pages of the book on the standard and on data loss prevention. It adds:
 
 - How a card number is told from other numbers by its first digits, its length and its check digit, even when it is written in groups (chapter 10, Data Protection and Privacy Engineering)
 - Why a detector hides what it found: a report that prints a card number is one more copy of it in one more place (chapter 10, Data Protection and Privacy Engineering)
@@ -121,13 +121,13 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 <a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-كاشف بلغة بايثون يبحث في نصوص الملفات عن أرقام البطاقات وبيانات الشريط المغناطيسي ورمز التحقق والآيبان الكويتي، ويخفي الأرقام في نتائجه، أما ربطه بـ Microsoft 365 فيكتبه من يستخدمه.
+كاشف بلغة بايثون يبحث في نصوص الملفات عن أرقام البطاقات وبيانات الشريط المغناطيسي ورمز التحقق والآيبان الكويتي، ويخفي الأرقام في نتائجه، أما ما يصله بخدمات Microsoft 365 فيكتبه من يستخدمه.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يصدر تحديث لمعيار PCI DSS أو يبدأ نطاق جديد من أرقام البطاقات يعدل الكاشف هنا، ثم يراجع عليه ما كتب في الكتاب عن المعيار وعن منع تسريب البيانات.
+قواعد الكاشف من معيار PCI DSS ومن نطاقات أرقام البطاقات المتداولة، فإذا تغيرت تغيرت معها فقرات الكتاب عن المعيار وعن منع تسريب البيانات.
 
 - ما لا يجوز حفظه بعد إتمام العملية في معيار PCI DSS، وهو بيانات الشريط ورمز التحقق، ولو كان مشفرا (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - كيف يعرف رقم البطاقة بين الأرقام، من بدايته وطوله وخانة التحقق، وإن كتب في مجموعات متباعدة (الفصل 11، أمن البيانات والخصوصية)
