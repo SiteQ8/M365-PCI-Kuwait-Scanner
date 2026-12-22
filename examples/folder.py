@@ -26,8 +26,9 @@ class Folder:
 folder = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).parent / 'files')
 result = asyncio.run(CardDataDetector({}).scan_all_locations(Folder(), [{'type': 'sharepoint_site', 'path': folder}]))
 
+wide = max((len(f['file']) for f in result['findings']), default=0) + 2  # a long file name must not run into the next column
 for f in result['findings']:
-    print(f"{f['severity']:<10}{f['file']:<20}{f['type']:<21}{f.get('masked_number') or f.get('masked_data') or ''}".rstrip())
+    print(f"{f['severity']:<10}{f['file']:<{wide}}{f['type']:<21}{f.get('masked_number') or f.get('masked_data') or ''}".rstrip())
 
 risk = result['risk_assessment']
 print(f"\n{result['summary']['files_scanned']} files, {risk['total_findings']} findings, risk {risk['risk_score']} of 100")
