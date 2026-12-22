@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from card_data_detector import CardDataDetector
 
-TEXT = {'.txt', '.csv', '.html', '.xml', '.json'}
+TEXT = {'.txt', '.log', '.csv', '.tsv', '.html', '.xml', '.json'}
 
 
 class Folder:

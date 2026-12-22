@@ -64,7 +64,7 @@ Write a class with these methods and hand it to `scan_all_locations`. Each one i
 | `get_email_attachments(path)` | `exchange_mailbox` | A list of files | `Mail.Read` |
 | `get_file_content(file)` | each file | Its text | the same as above |
 
-A file is a dictionary with `name`, `id` and `size`. Text, CSV, HTML, XML, JSON, PDF and Office files up to 100 MB are opened, and your class turns them into text.
+A file is a dictionary with `name`, `id` and `size`. Text, log, CSV, HTML, XML, JSON, PDF and Office files up to 100 MB are opened, and your class turns them into text.
 
 ```python
 import asyncio
@@ -79,7 +79,7 @@ result = asyncio.run(CardDataDetector({}).scan_all_locations(YourConnector(), pl
 
 [examples/folder.py](examples/folder.py) is the shortest class that works.
 
-These are application permissions, and they let a program read other people's files and mail. Give it chosen sites with `Sites.Selected`, and chosen mailboxes with [role based access control for applications](https://learn.microsoft.com/exchange/permissions-exo/application-rbac) in Exchange Online, instead of all of them. Sign in with a certificate rather than a client secret, and take the permission back when the scan is over.
+These are application permissions, and they let a program read other people's files and mail. Give it chosen sites with `Sites.Selected`, and chosen mailboxes with [role-based access control for applications](https://learn.microsoft.com/exchange/permissions-exo/application-rbac) in Exchange Online, instead of all of them. Sign in with a certificate rather than a client secret, and take the permission back when the scan is over.
 
 ## What comes back
 
@@ -93,7 +93,7 @@ These are application permissions, and they let a program read other people's fi
 ## Limits
 
 - It reads text. Pictures, scans and locked files stay unread.
-- An amount or a year near a card looks like its code. Look before you report it.
+- A year, or an amount without decimals, near a card looks like its code. Look before you report it.
 - One long number in ten passes the check digit by chance, so an order number that begins with 4 can appear.
 - The prefixes of local cards in the code are examples, and the check digits of an IBAN are not worked out.
 - A clean result is not a PCI DSS assessment. That is the work of a qualified assessor.

@@ -62,6 +62,14 @@ class Beside(unittest.TestCase):
     def test_cvv_needs_a_card(self):
         self.assertEqual(scan('room 123'), [])
 
+    def test_the_groups_of_an_iban_are_no_code(self):
+        self.assertEqual(kinds('card 4242 4242 4242 4242 or KW00 DEMO 0000 0000 0000 0000 0000 00'), ['credit_card_number', 'kuwait_banking_data'])
+
+    def test_an_amount_is_no_code(self):
+        for text in ('Return 18.500 KD to card 4242 4242 4242 4242', 'card 4242424242424242, 1,250.000 KD'):
+            self.assertEqual(kinds(text), ['credit_card_number'], text)
+        self.assertIn('cvv_near_card', kinds('18.500 KD, card 4242 4242 4242 4242, code 123.'))
+
     def test_track_data(self):
         self.assertIn('track_data', kinds('%B4242424242424242^DEMO/CARDHOLDER^99121010000000000000?'))
         self.assertIn('track_data', kinds(';4242424242424242=99121010000000000000?'))
@@ -75,6 +83,10 @@ class Beside(unittest.TestCase):
 
 
 class Whole(unittest.TestCase):
+    def test_a_log_is_opened(self):
+        for name, opened in {'terminal.log': True, 'orders.tsv': True, 'photo.png': False, 'README': False}.items():
+            self.assertEqual(CardDataDetector({})._should_scan_file({'name': name}), opened, name)
+
     def test_scan(self):
         class Connector:
             async def get_sharepoint_files(self, path):

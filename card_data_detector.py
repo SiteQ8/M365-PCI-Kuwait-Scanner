@@ -162,7 +162,7 @@ class CardDataDetector:
 
         # File type filters
         scannable_extensions = {
-            '.txt', '.csv', '.xlsx', '.xls', '.docx', '.doc', '.pdf',
+            '.txt', '.log', '.csv', '.tsv', '.xlsx', '.xls', '.docx', '.doc', '.pdf',
             '.pptx', '.ppt', '.html', '.htm', '.xml', '.json'
         }
 
@@ -180,9 +180,10 @@ class CardDataDetector:
 
         cards = self._detect_card_numbers(content, file_info, location)
         findings.extend(cards)
-        findings.extend(self._detect_kuwait_patterns(content, file_info, location))
+        local = self._detect_kuwait_patterns(content, file_info, location)
+        findings.extend(local)
         findings.extend(self._detect_track_data(content, file_info, location))
-        findings.extend(self._detect_cvv_near_cards(content, file_info, location, [c['position'] for c in cards]))
+        findings.extend(self._detect_cvv_near_cards(content, file_info, location, [c['position'] for c in cards], [f['position'] for f in local]))
         findings.extend(self._detect_cardholder_data(content, file_info, location))
 
         return findings
@@ -281,16 +282,21 @@ class CardDataDetector:
 
         return findings
 
-    def _detect_cvv_near_cards(self, content: str, file_info: Dict, location: Dict, cards: List[Tuple[int, int]]) -> List[Dict]:
-        """Three or four digits within a hundred characters of a card number. An amount or a year looks the same."""
+    def _detect_cvv_near_cards(self, content: str, file_info: Dict, location: Dict, cards: List[Tuple[int, int]], others: List[Tuple[int, int]] = ()) -> List[Dict]:
+        """Three or four digits within a hundred characters of a card number. A year looks the same.
+
+        others are the numbers already recognised, such as an IBAN. Their groups of four are no code.
+        """
         findings = []
         if not cards:
             return findings
 
         for match in re.finditer(self.cvv_pattern, content):
             start, end = match.span()
-            if any(start < card_end and card_start < end for card_start, card_end in cards):
-                continue  # one of the groups of the card number itself
+            if any(start < taken_end and taken_start < end for taken_start, taken_end in [*cards, *others]):
+                continue  # one of the groups of the card number itself, or of an IBAN
+            if re.search(r'[0-9][.,]$', content[max(0, start - 2):start]) or re.match(r'[.,][0-9]', content[end:end + 2]):
+                continue  # part of an amount: 18.500 dinars, 1,250.000
             if min(min(abs(start - card_end), abs(card_start - end)) for card_start, card_end in cards) > 100:
                 continue
             findings.append({
