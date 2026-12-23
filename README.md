@@ -1,13 +1,12 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="M365-PCI-Kuwait-Scanner">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> M365-PCI-Kuwait-Scanner
 
-# M365-PCI-Kuwait-Scanner
+<!-- film -->
+![Ten seconds of a script that reads five invented files, finds three card numbers and hides the middle of each](about/flow.gif)
+
+Finds card numbers and Kuwaiti IBANs forgotten inside files.
+
+**[How it works](https://github.3li.info/m365-pci-kuwait-scanner/)** | [بالعربية](#بالعربية)
+<!-- /film -->
 
 A detector in Python for card data that ended up in the wrong file: card numbers, the magnetic stripe, the code on the back, the name on the card, and the Kuwaiti IBAN beside them. It is made to stand behind Microsoft 365, so it asks for files by SharePoint site, OneDrive, mailbox and team.
 
@@ -101,37 +100,31 @@ These are application permissions, and they let a program read other people's fi
 Run `python -m unittest` after a change. To look for card numbers in the logs of Defender instead of in files, use [m365-pci-pan-hunt](https://github.com/SiteQ8/m365-pci-pan-hunt). The hunting queries that were kept here are in [M365-Defender-Hunting](https://github.com/SiteQ8/M365-Defender-Hunting).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-M365-PCI-Kuwait-Scanner is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+How a card number is told from other numbers, and why a report hides it, is in chapter 10 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). What may not be kept after a payment is in chapter 17.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The detector’s rules come from PCI DSS and from the ranges of card numbers in use. When they change, so do the pages of the book on the standard and on data loss prevention. It adds:
-
-- How a card number is told from other numbers by its first digits, its length and its check digit, even when it is written in groups (chapter 10, Data Protection and Privacy Engineering)
-- Why a detector hides what it found: a report that prints a card number is one more copy of it in one more place (chapter 10, Data Protection and Privacy Engineering)
-- What PCI DSS forbids keeping once a payment is authorised, encrypted or not: the stripe and the code on the back (chapter 17, Financial Services Security)
+M365-PCI-Kuwait-Scanner is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+يجد أرقام البطاقات وأرقام الآيبان الكويتية المنسية داخل الملفات.
 
-كاشف بلغة بايثون يبحث في نصوص الملفات عن أرقام البطاقات وبيانات الشريط المغناطيسي ورمز التحقق والآيبان الكويتي، ويخفي الأرقام في نتائجه، أما ما يصله بخدمات Microsoft 365 فيكتبه من يستخدمه.
+**[شرحها](https://github.3li.info/m365-pci-kuwait-scanner/ar/)**
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+كيف يعرف رقم البطاقة بين الأرقام ولماذا يخفيه التقرير في الفصل 11 من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وما لا يجوز حفظه بعد الدفع في الفصل 4.
 
-قواعد الكاشف من معيار PCI DSS ومن نطاقات أرقام البطاقات المتداولة، فإذا تغيرت تغيرت معها فقرات الكتاب عن المعيار وعن منع تسريب البيانات.
-
-- ما لا يجوز حفظه بعد إتمام العملية في معيار PCI DSS، وهو بيانات الشريط ورمز التحقق، ولو كان مشفرا (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- كيف يعرف رقم البطاقة بين الأرقام، من بدايته وطوله وخانة التحقق، وإن كتب في مجموعات متباعدة (الفصل 11، أمن البيانات والخصوصية)
-- لماذا يخفي الكاشف ما وجده، فالتقرير الذي يطبع رقم البطاقة نسخة جديدة منه في مكان جديد (الفصل 11، أمن البيانات والخصوصية)
+&rlm;M365-PCI-Kuwait-Scanner من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
